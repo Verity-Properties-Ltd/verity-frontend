@@ -28,6 +28,8 @@ async def lifespan(_: FastAPI):
             await check_mongo_connection()
         except Exception:
             import logging
+import utils.transport
+import utils.session
             logging.getLogger("verity.startup").warning(
                 "MongoDB unavailable at startup — report features will not work"
             )
